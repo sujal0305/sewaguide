@@ -1,0 +1,44 @@
+{
+  "id": "sample-service",
+  "name_en": "Sample Service (placeholder, not a real requirement)",
+  "name_ne": "नमुना सेवा (वास्तविक आवश्यकता होइन)",
+  "questions": [
+    {
+      "id": "applicant_type",
+      "text_en": "Is this a first application or a renewal?",
+      "options": ["first", "renewal"]
+    },
+    {
+      "id": "age_group",
+      "text_en": "Is the applicant an adult?",
+      "options": ["adult", "minor"]
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-a",
+      "name_en": "Document A (always needed)",
+      "source": "PLACEHOLDER: add the official source link here",
+      "verified": "PLACEHOLDER: add the date you checked it"
+    },
+    {
+      "id": "doc-b",
+      "name_en": "Document B (renewal only)",
+      "condition": { "fact": "applicant_type", "equals": "renewal" },
+      "source": "PLACEHOLDER",
+      "verified": "PLACEHOLDER"
+    },
+    {
+      "id": "doc-c",
+      "name_en": "Document C (first application by an adult)",
+      "condition": {
+        "all": [
+          { "fact": "applicant_type", "equals": "first" },
+          { "fact": "age_group", "equals": "adult" }
+        ]
+      },
+      "source": "PLACEHOLDER",
+      "verified": "PLACEHOLDER"
+    }
+  ]
+}

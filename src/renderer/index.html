@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title>SewaGuide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>SewaGuide</h1>
+    <p class="tagline">Your details stay on this computer. Nothing is sent anywhere.</p>
+  </header>
+
+  <main>
+    <p id="message" role="status"></p>
+
+    <section id="screen-create" class="screen" hidden>
+      <h2>Create your private account</h2>
+      <p>Choose a password. It protects your saved details. If you forget it, the details cannot be recovered.</p>
+      <label for="create-password">Password (at least 8 characters)</label>
+      <input id="create-password" type="password" autocomplete="new-password">
+      <label for="create-confirm">Repeat password</label>
+      <input id="create-confirm" type="password" autocomplete="new-password">
+      <button id="create-button" type="button">Create account</button>
+    </section>
+
+    <section id="screen-login" class="screen" hidden>
+      <h2>Unlock SewaGuide</h2>
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password">
+      <button id="login-button" type="button">Unlock</button>
+    </section>
+
+    <section id="screen-main" class="screen" hidden>
+      <div class="toolbar">
+        <h2 id="service-name"></h2>
+        <button id="lock-button" type="button">Lock</button>
+      </div>
+
+      <div id="questions"></div>
+      <button id="checklist-button" type="button">Show my checklist</button>
+
+      <div id="checklist" hidden>
+        <h3>You need</h3>
+        <ul id="list-required"></ul>
+        <h3>Please answer more questions to know about</h3>
+        <ul id="list-unknown"></ul>
+        <h3>You do not need</h3>
+        <ul id="list-not-required"></ul>
+      </div>
+
+      <h3>Saved details (stored encrypted on this computer)</h3>
+      <label for="profile-name">Full name</label>
+      <input id="profile-name" type="text" maxlength="100">
+      <button id="profile-save" type="button">Save details</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "sewaguide",
+  "version": "0.1.0",
+  "description": "SewaGuide: privacy-first desktop government service navigator (final year project)",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}

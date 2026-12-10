@@ -1,0 +1,90 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: #1a2b33;
+  background: #f4f8f8;
+}
+
+header {
+  background: #0b3c49;
+  color: #ffffff;
+  padding: 16px 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: bold;
+}
+
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 16px;
+  padding: 10px 18px;
+  font-size: 16px;
+  background: #0f7480;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0b5a63;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+fieldset {
+  margin: 12px 0;
+  padding: 10px 14px;
+}
+
+fieldset label {
+  display: inline;
+  font-weight: normal;
+  margin-right: 16px;
+}
+
+#message {
+  min-height: 22px;
+  color: #c4503b;
+  font-weight: bold;
+}
+
+li {
+  margin: 6px 0;
+}
+
+.source {
+  display: block;
+  font-size: 13px;
+  color: #555555;
+}
