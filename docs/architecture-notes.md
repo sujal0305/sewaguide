@@ -1,19 +1,27 @@
-# Architecture notes (version 0.1)
+# Architecture notes (version 0.2)
 
 Put diagrams (draw.io exports, photos of sketches) in this folder too.
 
-## Parts
-- Renderer (src/renderer): the window. It has no direct access to files or Node.
-- Preload (src/main/preload.js): the only bridge. It exposes a small, fixed set of functions.
-- Main process (src/main/main.js): owns the vault file and the session. Validates every request.
-- Core (src/core): engine (checklist rules), vault (encryption), session (login, lock, attempts).
+## Three parts
+- Web server (server/): serves the website and the shared engine; gives a read-only API with
+  PUBLIC content (services, questions, documents); accepts optional problem reports
+  (service id + short comment only). It never receives personal details.
+- Website (web/): runs in the user's browser. Works out the checklist in the browser with the
+  shared engine. Keeps personal details in the browser, encrypted with a key made from the
+  user's password (WebCrypto, PBKDF2-SHA256, AES-256-GCM).
+- Desktop app (src/): the same idea, as an installed app, with an encrypted file on the computer
+  (scrypt, AES-256-GCM). Works offline.
 
 ## Data flow for personal details
-Password -> scrypt -> key -> AES-256-GCM -> vault.json in the app's user-data folder.
-Nothing is sent over the network. There is no analytics and no server account.
+Password -> key (in the browser or desktop app) -> encrypted vault on the user's device.
+Nothing is sent to the server. There is no analytics and no server-side account.
+The server's own log keeps only method, path and status (no IP address, no body).
 
-## Known limits of version 0.1
+## Known limits of version 0.2
 - No recovery code yet: a forgotten password means the vault cannot be opened.
-- The password is kept in memory while unlocked (cleared on lock).
-- Only one sample service, in English.
-- Not security-audited.
+- Browser data can be cleared by the user: they should download the encrypted backup.
+- A website must be trusted to send honest JavaScript. If the server were hacked, it could send
+  harmful code. Mitigations: strict Content Security Policy, no third-party scripts, HTTPS.
+  The desktop app is the higher-assurance option.
+- Only one sample service, in English. Not security-audited.
+- The web server needs HTTPS when deployed (WebCrypto needs a secure context; localhost is allowed).

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SewaGuide</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>SewaGuide</h1>
+    <p class="tagline">Your personal details stay in this browser. They are never sent to our server.</p>
+  </header>
+
+  <main>
+    <p id="message" role="status"></p>
+
+    <section id="screen-create" class="screen" hidden>
+      <h2>Create your private account</h2>
+      <p>Choose a password. It protects the details you save in this browser. If you forget it, the details cannot be recovered. If you clear your browser data, they are lost, so download a backup.</p>
+      <label for="create-password">Password (at least 8 characters)</label>
+      <input id="create-password" type="password" autocomplete="new-password">
+      <label for="create-confirm">Repeat password</label>
+      <input id="create-confirm" type="password" autocomplete="new-password">
+      <button id="create-button" type="button">Create account</button>
+      <p class="small">Already have a backup file?</p>
+      <input id="restore-file-create" type="file" accept=".json,application/json">
+    </section>
+
+    <section id="screen-login" class="screen" hidden>
+      <h2>Unlock SewaGuide</h2>
+      <label for="login-password">Password</label>
+      <input id="login-password" type="password" autocomplete="current-password">
+      <button id="login-button" type="button">Unlock</button>
+    </section>
+
+    <section id="screen-main" class="screen" hidden>
+      <div class="toolbar">
+        <h2 id="service-name"></h2>
+        <button id="lock-button" type="button">Lock</button>
+      </div>
+
+      <div id="questions"></div>
+      <button id="checklist-button" type="button">Show my checklist</button>
+
+      <div id="checklist" hidden>
+        <h3>You need</h3>
+        <ul id="list-required"></ul>
+        <h3>Please answer more questions to know about</h3>
+        <ul id="list-unknown"></ul>
+        <h3>You do not need</h3>
+        <ul id="list-not-required"></ul>
+      </div>
+
+      <h3>Saved details (encrypted in this browser)</h3>
+      <label for="profile-name">Full name</label>
+      <input id="profile-name" type="text" maxlength="100">
+      <button id="profile-save" type="button">Save details</button>
+
+      <h3>Backup</h3>
+      <p class="small">The backup file is encrypted. You need your password to open it.</p>
+      <button id="backup-button" type="button">Download encrypted backup</button>
+
+      <h3>Report a problem with this information</h3>
+      <p class="small">Do not write any personal details. Only the service and your comment are sent.</p>
+      <label for="report-comment">Comment (up to 500 characters)</label>
+      <input id="report-comment" type="text" maxlength="500">
+      <button id="report-button" type="button">Send report</button>
+    </section>
+  </main>
+
+  <script src="/shared/engine.js"></script>
+  <script src="/js/webvault.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
